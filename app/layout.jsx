@@ -3,14 +3,14 @@ import "./globals.css";
 export const metadata = {
   metadataBase: new URL(process.env.SITE_URL || "https://mainstmath.com"),
   title: "Main Street Math | Math tutoring and enrichment in Nyack",
-  description: "Small-group math tutoring and hands-on enrichment for students in grades 3–6, Mondays at 70 Main St, Nyack, NY.",
+  description: "Small-group math tutoring and hands-on enrichment for students in grades 2–6, Mondays at 70 Main St, Nyack, NY.",
   icons: {
     icon: [{ url: "/favicon-32.png", sizes: "32x32" }, { url: "/favicon-16.png", sizes: "16x16" }],
     apple: "/apple-touch-icon.png",
   },
   openGraph: {
     title: "Main Street Math",
-    description: "Small-group math tutoring and enrichment for grades 3–6 in Nyack, NY.",
+    description: "Small-group math tutoring and enrichment for grades 2–6 in Nyack, NY.",
     images: ["/mainstmath-icon-512.png"],
   },
 };

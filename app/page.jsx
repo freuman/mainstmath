@@ -29,13 +29,13 @@ export default async function Home() {
         <div className="wrap">
           <div>
             <h1 className="vh">Main Street Math</h1>
-            <p className="lede">Small-group tutoring and hands-on math enrichment for students in grades 3–6, right on Main Street in Nyack.</p>
+            <p className="lede">Small-group tutoring and hands-on math enrichment for students in grades 2–6, right on Main Street in Nyack.</p>
             <div className="acts">
               <a className="btn p" href="/register">Register for {month}</a>
               <a className="btn o" href="#programs">Compare the programs</a>
             </div>
             <ul className="facts">
-              <li><b>Grades 3–6</b></li>
+              <li><b>Grades 2–6</b></li>
               <li><b>Mondays</b> after school</li>
               <li><b>4 to 8</b> students per group</li>
               <li><b>70 Main St</b>, Nyack</li>

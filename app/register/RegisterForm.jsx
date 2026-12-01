@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 
-const GRADES = ["3", "4", "5", "6", "Other"];
+const GRADES = ["2", "3", "4", "5", "6", "Other"];
 const emptyChild = () => ({ name: "", grade: "", school: "", teacher: "", cycleIds: [] });
 const PROGRAM_NAME = { "Small Group Tutoring": "Small group tutoring", "Math Enrichment": "Math enrichment" };
 

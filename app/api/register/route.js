@@ -5,7 +5,7 @@ import { stripe, siteUrl } from "@/lib/stripe";
 
 export const runtime = "nodejs";
 
-const GRADES = ["3", "4", "5", "6", "Other"];
+const GRADES = ["2", "3", "4", "5", "6", "Other"];
 const clean = (s, max = 200) => (typeof s === "string" ? s.trim().replace(/\s+/g, " ").slice(0, max) : "");
 const emailOk = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 const digits = (p) => (p || "").replace(/\D/g, "");
