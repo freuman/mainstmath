@@ -92,7 +92,7 @@ export default async function Home() {
             {offer && (
               <div className="offer">
                 <p className="amt">${offer.price} <span>per program</span></p>
-                <p>Reduced rate for {month}{offer.weeks ? `, ${offer.weeks} Mondays` : ""}. Regular 4-week cycles are ${PROGRAMS["Small Group Tutoring"].regular} for tutoring and ${PROGRAMS["Math Enrichment"].regular} for enrichment.</p>
+                <p>Reduced rate for {month} only. Regular 4-week cycles are ${PROGRAMS["Small Group Tutoring"].regular} for tutoring and ${PROGRAMS["Math Enrichment"].regular} for enrichment.</p>
               </div>
             )}
             <div className="where">
