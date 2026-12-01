@@ -49,7 +49,7 @@ export default async function Home() {
         <div className="wrap">
           <div className="intro">
             <h2>Two ways to spend Monday afternoon</h2>
-            <p>Tutoring helps students keep up with the math they're learning in school. Enrichment goes beyond it, with puzzles, games and problems that make kids think. Many families choose one; some do both back to back.</p>
+            <p>Tutoring helps students keep up with the math they're learning in school. Enrichment goes beyond it, with puzzles, games and problems that make kids think.</p>
           </div>
           <div className="progs">
             <article className="prog t">
