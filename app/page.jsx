@@ -28,7 +28,7 @@ export default async function Home() {
       <header className="hero" id="top">
         <div className="wrap">
           <div>
-            <h1>The best part of Monday is math.</h1>
+            <h1 className="vh">Main Street Math</h1>
             <p className="lede">Small-group tutoring and hands-on math enrichment for students in grades 3–6, right on Main Street in Nyack.</p>
             <div className="acts">
               <a className="btn p" href="/register">Register for {month}</a>
