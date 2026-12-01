@@ -154,7 +154,8 @@ export default async function Home() {
         <div className="wrap cols">
           <h2>Taught by a math teacher, not a franchise</h2>
           <div>
-            <p>Main Street Math is run by Alex Freuman, who has spent 25 years teaching math in the classroom. Every session is planned and taught by him, with groups small enough that he knows each student by the second week.</p>
+            <p>Main Street Math is run by Alex Freuman, a math teacher with 25 years of classroom experience and a New York State Master Teacher. He has taught middle and high school math and coached middle school math teams.</p>
+            <p>Alex has a lifelong love of math, word and logic puzzles, and a passion for teaching and learning that he brings to every session. Every session is planned and taught by him.</p>
           </div>
         </div>
       </section>
