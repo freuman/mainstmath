@@ -1,5 +1,5 @@
 import { HERO_LOGO } from "@/components/heroLogo";
-import { openCycles, fmt } from "@/lib/cycles";
+import { openCycles, fmt, PROGRAMS } from "@/lib/cycles";
 
 export const revalidate = 300; // refresh the schedule from Notion every 5 minutes
 
@@ -21,6 +21,10 @@ async function schedule() {
 
 export default async function Home() {
   const s = await schedule();
+  // Show the reduced-rate box when every program in this cycle costs the same and less than its regular price.
+  const prices = s ? [...new Set(s.cycles.map((c) => c.price))] : [100];
+  const reduced = s ? s.cycles.every((c) => PROGRAMS[c.program] && c.price < PROGRAMS[c.program].regular) : true;
+  const offer = prices.length === 1 && reduced ? { price: prices[0], weeks: s ? s.dates.length : 3 } : null;
   const month = s ? new Date(s.dates[0] + "T12:00:00Z").toLocaleString("en-US", { month: "long", timeZone: "UTC" }) : "December";
 
   return (
@@ -85,6 +89,12 @@ export default async function Home() {
             <p style={{ marginTop: 16, color: "var(--soft)" }}>
               {s ? `${s.dates.length} Mondays this cycle. Both programs meet each week.` : "Our first cycle is a short one: three Mondays before winter break. Both programs meet each week."}
             </p>
+            {offer && (
+              <div className="offer">
+                <p className="amt">${offer.price} <span>per program</span></p>
+                <p>Reduced rate for {month}{offer.weeks ? `, ${offer.weeks} Mondays` : ""}. Regular 4-week cycles are ${PROGRAMS["Small Group Tutoring"].regular} for tutoring and ${PROGRAMS["Math Enrichment"].regular} for enrichment.</p>
+              </div>
+            )}
             <div className="where">
               <h3>Where to find us</h3>
               <p style={{ margin: 0 }}>70 Main Street, 3rd floor<br />Nyack, NY</p>

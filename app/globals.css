@@ -188,3 +188,9 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(75,159,224,.45);b
   .wm .lv{opacity:0;animation:in .5s ease-out forwards}
 }
 @media (max-width:860px){.wm{max-width:360px;order:-1;margin-bottom:8px}}
+
+/* reduced-rate callout in the dates section */
+.offer{margin-top:24px;padding:18px 20px;background:var(--gold-t);border-left:4px solid var(--gold);border-radius:6px}
+.offer p{margin:0;color:var(--ink)}
+.offer .amt{font-size:34px;font-weight:300;line-height:1.1;color:var(--teal);margin-bottom:6px}
+.offer .amt span{font-size:17px;color:var(--soft)}
