@@ -1,4 +1,5 @@
 import { stripe } from "@/lib/stripe";
+import { markPaid } from "@/lib/fulfill";
 
 export const metadata = { title: "You're registered | Main Street Math" };
 export const dynamic = "force-dynamic";
@@ -11,6 +12,8 @@ export default async function Thanks({ searchParams }) {
       const s = await stripe().checkout.sessions.retrieve(session_id, { expand: ["line_items"] });
       email = s.customer_details?.email || s.customer_email || "";
       items = (s.line_items?.data || []).map((li) => ({ name: li.description, amount: li.amount_total / 100 }));
+      // Confirmed with Stripe directly, so record the payment now rather than waiting for the webhook.
+      if (s.payment_status === "paid") await markPaid(s.id).catch((e) => console.error("markPaid failed", e));
     }
   } catch {}
   return (

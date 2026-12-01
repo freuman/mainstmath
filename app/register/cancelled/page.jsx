@@ -1,4 +1,5 @@
 import { stripe } from "@/lib/stripe";
+import { releaseHeld } from "@/lib/fulfill";
 
 export const metadata = { title: "Payment not finished | Main Street Math" };
 export const dynamic = "force-dynamic";
@@ -7,7 +8,10 @@ export default async function Cancelled({ searchParams }) {
   const { session_id } = await searchParams;
   // Close the checkout right away so the held spots go back to other families.
   try {
-    if (session_id) await stripe().checkout.sessions.expire(session_id);
+    if (session_id) {
+      await stripe().checkout.sessions.expire(session_id).catch(() => {});
+      await releaseHeld(session_id);
+    }
   } catch {}
   return (
     <main className="regpage">
