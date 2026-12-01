@@ -1,0 +1,18 @@
+import { NextResponse } from "next/server";
+import { openCycles } from "@/lib/cycles";
+
+export const dynamic = "force-dynamic";
+
+export async function GET() {
+  try {
+    const cycles = await openCycles();
+    return NextResponse.json({
+      cycles: cycles.map(({ id, program, short, time, label, price, open, sessions, meetings }) => ({
+        id, program, short, time, label, price, open, sessions, meetings,
+      })),
+    });
+  } catch (e) {
+    console.error(e);
+    return NextResponse.json({ error: "Couldn't load the schedule." }, { status: 500 });
+  }
+}
