@@ -26,7 +26,7 @@ export default function RootLayout({ children }) {
       <body>
         <nav aria-label="Main">
           <div className="wrap">
-            <a className="mark" href="/"><img src="/mainstmath-header.svg" alt="Main Street Math" /></a>
+            <a className="mark" href="/"><img src="/mainstmath-oneline.svg" alt="Main Street Math" /></a>
             <ul>
               <li><a href="/#programs">Programs</a></li>
               <li><a href="/#schedule">Schedule</a></li>
@@ -39,7 +39,7 @@ export default function RootLayout({ children }) {
         {children}
         <footer>
           <div className="wrap">
-            <img src="/mainstmath-header.svg" alt="Main Street Math" />
+            <img src="/mainstmath-oneline.svg" alt="Main Street Math" />
             <span>© {new Date().getFullYear()} Main Street Math</span>
             <span>70 Main St, 3rd floor, Nyack, NY</span>
             <span>Questions? <a href="mailto:hello@mainstmath.com">hello@mainstmath.com</a></span>

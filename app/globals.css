@@ -28,7 +28,7 @@ p{margin:0 0 1em;max-width:62ch}
 nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px);flex-wrap:wrap}
 .mark{display:flex;align-items:center;text-decoration:none}
-.mark img{height:34px;width:auto;display:block}
+.mark img{height:22px;width:auto;display:block}
 nav ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
 nav ul a{text-decoration:none;color:var(--teal)}
 nav ul a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--coral)}
@@ -112,7 +112,7 @@ details p{color:var(--soft)}
 .note{font-size:14px;margin-top:18px}
 footer{padding:28px max(5vw,18px);font-size:15px;color:var(--soft);border-top:1px solid var(--line)}
 footer .wrap{display:flex;gap:12px 28px;flex-wrap:wrap;justify-content:space-between;align-items:center}
-footer img{height:26px}
+footer img{height:16px}
 
 @media (max-width:860px){
   .hero .wrap,.cols,.intro{grid-template-columns:minmax(0,1fr)}
@@ -124,7 +124,7 @@ footer img{height:26px}
 @media (max-width:480px){
   .dates li{grid-template-columns:minmax(0,1fr);gap:4px}
   .ptable{font-size:15px}.ptable th,.ptable td{padding:12px 6px}
-  .mark img{height:28px}
+  .mark img{height:15px}
 }
 
 /* ---- registration ---- */
@@ -179,3 +179,11 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(75,159,224,.45);b
 .paid{list-style:none;padding:0!important;margin:0 0 10px;border-top:1px solid var(--line)}
 .paid li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink)}
 @media (max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}.total .btn{width:100%}}
+
+/* hero wordmark */
+.wm{width:100%;max-width:560px;justify-self:center}
+.wm svg{width:100%;height:auto;display:block;overflow:visible}
+@media (prefers-reduced-motion:no-preference){
+  .wm .lv{opacity:0;animation:in .5s ease-out forwards}
+}
+@media (max-width:860px){.wm{max-width:360px;order:-1;margin-bottom:8px}}

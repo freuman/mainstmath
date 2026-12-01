@@ -1,4 +1,4 @@
-import Sierpinski from "@/components/Sierpinski";
+import { HERO_LOGO } from "@/components/heroLogo";
 import { openCycles, fmt } from "@/lib/cycles";
 
 export const revalidate = 300; // refresh the schedule from Notion every 5 minutes
@@ -41,7 +41,7 @@ export default async function Home() {
               <li><b>70 Main St</b>, Nyack</li>
             </ul>
           </div>
-          <div className="tri"><Sierpinski depth={5} animate /></div>
+          <div className="wm" role="img" aria-label="Main Street Math" dangerouslySetInnerHTML={{ __html: HERO_LOGO }} />
         </div>
       </header>
 
