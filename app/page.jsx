@@ -98,6 +98,7 @@ export default async function Home() {
             <div className="where">
               <h3>Where to find us</h3>
               <p style={{ margin: 0 }}>70 Main Street, 3rd floor<br />Nyack, NY</p>
+              <p style={{ margin: "10px 0 0" }}>Call or text <a href="tel:+19173649949">917-364-9949</a></p>
             </div>
           </div>
           <div>
@@ -174,6 +175,7 @@ export default async function Home() {
         <div className="wrap cols">
           <h2>Questions parents ask</h2>
           <div>
+            <details><summary>How do I reach you?</summary><p>Call or text Alex at <a href="tel:+19173649949">917-364-9949</a>, or email <a href="mailto:hello@mainstmath.com">hello@mainstmath.com</a>. On class days, texting is the fastest way to reach him.</p></details>
             <details><summary>Which program is right for my child?</summary><p>If your child is struggling with schoolwork or needs more confidence, start with tutoring. If they finish homework fast and want something harder, try enrichment. Not sure? Pick one and mention it in the notes, and we'll talk.</p></details>
             <details><summary>Can my child do both programs?</summary><p>Yes. Tutoring ends at 4:45 and enrichment starts at 5:00, so students can stay for both. Just check both boxes when you register.</p></details>
             <details><summary>I have more than one child. How do I register?</summary><p>Add each child on the same form, then pay once for everyone.</p></details>

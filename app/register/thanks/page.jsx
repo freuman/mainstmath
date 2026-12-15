@@ -25,7 +25,7 @@ export default async function Thanks({ searchParams }) {
           <ul className="paid">{items.map((it, i) => <li key={i}><span>{it.name}</span><b>${it.amount}</b></li>)}</ul>
         )}
         <h2>What to bring on the first Monday</h2>
-        <p>Just your child and a pencil. Come to the 3rd floor at 70 Main St a few minutes early. Tutoring starts at 3:45 and enrichment at 5:00.</p>
+        <p>Just your child and a pencil. Come to the 3rd floor at 70 Main St a few minutes early. Tutoring starts at 3:45 and enrichment at 5:00. Questions or running late? Call or text <a href="tel:+19173649949">917-364-9949</a>.</p>
         <a className="btn o" href="/">Back to the home page</a>
       </div>
     </main>

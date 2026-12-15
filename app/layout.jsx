@@ -42,7 +42,7 @@ export default function RootLayout({ children }) {
             <img src="/mainstmath-oneline.svg" alt="Main Street Math" />
             <span>© {new Date().getFullYear()} Main Street Math</span>
             <span>70 Main St, 3rd floor, Nyack, NY</span>
-            <span>Questions? <a href="mailto:hello@mainstmath.com">hello@mainstmath.com</a></span>
+            <span>Questions? Call or text <a href="tel:+19173649949">917-364-9949</a> or email <a href="mailto:hello@mainstmath.com">hello@mainstmath.com</a></span>
           </div>
         </footer>
       </body>
