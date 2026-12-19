@@ -197,6 +197,12 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(75,159,224,.45);b
 
 /* colored pencil sketches */
 .sketch{display:block;width:100%;height:auto;mix-blend-mode:multiply}
-.prog .sketch{margin:-6px 0 18px;max-height:300px;object-fit:contain}
 .faqart{max-width:380px;margin-top:28px}
 @media (max-width:860px){.faqart{max-width:260px;margin:18px auto 0}}
+.howgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.howgrid .steps{grid-template-columns:minmax(0,1fr);gap:22px}
+.howgrid .steps li{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:18px}
+.howgrid .steps li::before{grid-row:span 2;margin:0}
+.aboutart{background:#fff;border-radius:24px;padding:14px;margin-top:28px;max-width:440px}
+.aboutart .sketch{border-radius:14px}
+@media (max-width:860px){.howgrid{grid-template-columns:minmax(0,1fr)}.howart{max-width:420px;margin:0 auto}.aboutart{max-width:340px}}

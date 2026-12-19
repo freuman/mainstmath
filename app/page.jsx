@@ -60,7 +60,6 @@ export default async function Home() {
           <div className="progs">
             <article className="prog t">
               <svg className="corner" viewBox="0 0 46 40" aria-hidden="true"><polygon points="23,0 46,40 0,40" fill="#4b9fe0" /><polygon points="11.5,20 34.5,20 23,40" fill="#eaf3fc" /></svg>
-              <img className="sketch" src="/img/tutoring.webp" width="1200" height="906" alt="Pencil sketch of three kids working out a problem together at a round table" loading="lazy" />
               <h3>Small group tutoring</h3>
               <p>Focused help with the skills your child is working on in class, from multiplication facts to fractions and word problems. Groups are kept tiny so every student gets real attention.</p>
               <dl>
@@ -72,7 +71,6 @@ export default async function Home() {
             </article>
             <article className="prog e">
               <svg className="corner" viewBox="0 0 46 40" aria-hidden="true"><polygon points="23,0 46,40 0,40" fill="#f4b73f" /><polygon points="11.5,20 34.5,20 23,40" fill="#fef5e1" /></svg>
-              <img className="sketch" src="/img/enrichment.webp" width="1200" height="900" alt="Pencil sketch of two kids building a puzzle out of colored cube pieces" loading="lazy" />
               <h3>Math enrichment</h3>
               <p>Hands-on problem solving for kids who love a challenge, or who haven't met the right one yet. Students explore patterns, logic and number puzzles they won't see on a worksheet.</p>
               <dl>
@@ -125,13 +123,16 @@ export default async function Home() {
       </section>
 
       <section className="band" id="how">
-        <div className="wrap">
+        <div className="wrap howgrid">
+          <div>
           <h2>Signing up takes five minutes</h2>
           <ol className="steps">
             <li><h3>Register online</h3><p>One short form covers all your children: grade, school, programs and how to reach you.</p></li>
             <li><h3>Pay by card</h3><p>Pay securely right after you register. You'll get a receipt by email.</p></li>
             <li><h3>Come on Monday</h3><p>Bring your child to the 3rd floor at 70 Main St. Pick up at the end of the session.</p></li>
           </ol>
+          </div>
+          <img className="sketch howart" src="/img/tutoring.webp" width="1200" height="906" alt="Pencil sketch of three kids working out a problem together at a round table" loading="lazy" />
         </div>
       </section>
 
@@ -167,7 +168,10 @@ export default async function Home() {
 
       <section className="band about">
         <div className="wrap cols">
-          <h2>Taught by a math teacher, not a franchise</h2>
+          <div>
+            <h2>Taught by a math teacher, not a franchise</h2>
+            <div className="aboutart"><img className="sketch" src="/img/enrichment.webp" width="1200" height="900" alt="Pencil sketch of two kids building a puzzle out of colored cube pieces" loading="lazy" /></div>
+          </div>
           <div>
             <p>Main Street Math is run by Alex Freuman, a math teacher with 25 years of classroom experience and a New York State Master Teacher. He has taught middle and high school math and coached middle school math teams.</p>
             <p>Alex has a lifelong love of math, word and logic puzzles, and a real passion for teaching and learning. He plans and teaches every session himself.</p>
