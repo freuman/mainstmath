@@ -11,8 +11,12 @@ export const metadata = {
   openGraph: {
     title: "Main Street Math",
     description: "Small-group math tutoring and enrichment for grades 2–6 in Nyack, NY.",
-    images: ["/mainstmath-icon-512.png"],
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Main Street Math" }],
+    url: "https://www.mainstmath.com",
+    siteName: "Main Street Math",
+    type: "website",
   },
+  twitter: { card: "summary_large_image", images: ["/og-image.png"] },
 };
 
 export default function RootLayout({ children }) {
