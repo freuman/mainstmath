@@ -137,7 +137,7 @@ export default function RegisterForm() {
                     <input type="checkbox" checked={on} onChange={() => toggle(i, c.id)} />
                     <span className="ct">
                       <b>{PROGRAM_NAME[c.program] || c.program}</b>
-                      <span>{c.label}, {c.sessions} Mondays, {c.time.replace("Mondays, ", "").replace("Mondays ", "")}{c.skips?.length ? ` (no class ${c.skips.map(noClass).join(", ")})` : ""}</span>
+                      <span>{c.label}, {c.sessions} Mondays, {c.time.replace("Mondays, ", "").replace("Mondays ", "")}{c.noClass?.length ? ` (no class ${c.noClass.map((n) => noClass(n.date) + (n.why ? ` – ${n.why}` : "")).join(", ")})` : ""}</span>
                     </span>
                     <span className="cp">
                       <b>${c.price}</b>

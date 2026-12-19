@@ -1,5 +1,5 @@
 import { HERO_LOGO } from "@/components/heroLogo";
-import { openCycles, fmt, PROGRAMS } from "@/lib/cycles";
+import { openCycles, fmt, PROGRAMS, noClassText } from "@/lib/cycles";
 
 export const revalidate = 300; // refresh the schedule from Notion every 5 minutes
 
@@ -13,7 +13,8 @@ async function schedule() {
     const first = cycles[0];
     const same = cycles.filter((c) => c.start === first.start);
     const dates = [...new Set(same.flatMap((c) => c.meetings))].sort();
-    const skips = [...new Set(same.flatMap((c) => c.skips))].sort();
+    const seen = new Set();
+    const skips = same.flatMap((c) => c.noClass).filter((n) => !seen.has(n.date) && seen.add(n.date)).sort((a, b) => a.date.localeCompare(b.date));
     return { cycles: same, dates, skips, later: cycles.filter((c) => c.start !== first.start) };
   } catch {
     return null; // Notion not connected yet: show the fallback below
@@ -90,7 +91,7 @@ export default async function Home() {
             <h2>{s ? `${month} dates` : "Dates"}</h2>
             <p style={{ marginTop: 16, color: "var(--soft)" }}>
               {s ? `${s.dates.length} Mondays this cycle. Both programs meet each week.` : "Both programs meet every Monday of the cycle."}
-              {s?.skips?.length ? ` No class ${s.skips.map((d) => `${dow(d)}, ${fmt(d)}`).join(" or ")}.` : ""}
+              {s?.skips?.length ? ` No class ${s.skips.map((n) => `${dow(n.date)}, ${fmt(n.date)}${n.why ? ` (${n.why})` : ""}`).join(" or ")}.` : ""}
             </p>
             {offer && (
               <div className="offer">
@@ -145,7 +146,7 @@ export default async function Home() {
               <tbody>
                 {s
                   ? s.cycles.map((c) => (
-                      <tr key={c.id}><td>{c.program === "Small Group Tutoring" ? "Small group tutoring" : "Math enrichment"}</td><td>{c.label} ({c.sessions} Mondays)</td><td className="n">${c.price}</td></tr>
+                      <tr key={c.id}><td>{c.program === "Small Group Tutoring" ? "Small group tutoring" : "Math enrichment"}</td><td>{c.label} ({c.sessions} Mondays{c.noClass.length ? `; no class ${noClassText(c.noClass)}` : ""})</td><td className="n">${c.price}</td></tr>
                     ))
                   : null}
                 {!atRegular && (
