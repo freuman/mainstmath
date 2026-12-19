@@ -7,8 +7,8 @@ export async function GET() {
   try {
     const cycles = await openCycles();
     return NextResponse.json({
-      cycles: cycles.map(({ id, program, short, time, label, price, open, sessions, meetings }) => ({
-        id, program, short, time, label, price, open, sessions, meetings,
+      cycles: cycles.map(({ id, program, short, time, label, price, open, sessions, meetings, skips }) => ({
+        id, program, short, time, label, price, open, sessions, meetings, skips,
       })),
     });
   } catch (e) {

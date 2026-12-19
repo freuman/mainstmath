@@ -13,7 +13,8 @@ async function schedule() {
     const first = cycles[0];
     const same = cycles.filter((c) => c.start === first.start);
     const dates = [...new Set(same.flatMap((c) => c.meetings))].sort();
-    return { cycles: same, dates, later: cycles.filter((c) => c.start !== first.start) };
+    const skips = [...new Set(same.flatMap((c) => c.skips))].sort();
+    return { cycles: same, dates, skips, later: cycles.filter((c) => c.start !== first.start) };
   } catch {
     return null; // Notion not connected yet: show the fallback below
   }
@@ -25,7 +26,8 @@ export default async function Home() {
   const prices = s ? [...new Set(s.cycles.map((c) => c.price))] : [100];
   const reduced = s ? s.cycles.every((c) => PROGRAMS[c.program] && c.price < PROGRAMS[c.program].regular) : true;
   const offer = prices.length === 1 && reduced ? { price: prices[0], weeks: s ? s.dates.length : 3 } : null;
-  const month = s ? new Date(s.dates[0] + "T12:00:00Z").toLocaleString("en-US", { month: "long", timeZone: "UTC" }) : "December";
+  const month = s ? new Date(s.dates[0] + "T12:00:00Z").toLocaleString("en-US", { month: "long", timeZone: "UTC" }) : "the next cycle";
+  const atRegular = s ? s.cycles.every((c) => PROGRAMS[c.program] && c.price === PROGRAMS[c.program].regular) : false;
 
   return (
     <main>
@@ -58,6 +60,7 @@ export default async function Home() {
           <div className="progs">
             <article className="prog t">
               <svg className="corner" viewBox="0 0 46 40" aria-hidden="true"><polygon points="23,0 46,40 0,40" fill="#4b9fe0" /><polygon points="11.5,20 34.5,20 23,40" fill="#eaf3fc" /></svg>
+              <img className="sketch" src="/img/tutoring.webp" width="1200" height="906" alt="Pencil sketch of three kids working out a problem together at a round table" loading="lazy" />
               <h3>Small group tutoring</h3>
               <p>Focused help with the skills your child is working on in class, from multiplication facts to fractions and word problems. Groups are kept tiny so every student gets real attention.</p>
               <dl>
@@ -69,6 +72,7 @@ export default async function Home() {
             </article>
             <article className="prog e">
               <svg className="corner" viewBox="0 0 46 40" aria-hidden="true"><polygon points="23,0 46,40 0,40" fill="#f4b73f" /><polygon points="11.5,20 34.5,20 23,40" fill="#fef5e1" /></svg>
+              <img className="sketch" src="/img/enrichment.webp" width="1200" height="900" alt="Pencil sketch of two kids building a puzzle out of colored cube pieces" loading="lazy" />
               <h3>Math enrichment</h3>
               <p>Hands-on problem solving for kids who love a challenge, or who haven't met the right one yet. Students explore patterns, logic and number puzzles they won't see on a worksheet.</p>
               <dl>
@@ -85,9 +89,10 @@ export default async function Home() {
       <section className="band sched" id="schedule">
         <div className="wrap cols">
           <div>
-            <h2>{month} dates</h2>
+            <h2>{s ? `${month} dates` : "Dates"}</h2>
             <p style={{ marginTop: 16, color: "var(--soft)" }}>
-              {s ? `${s.dates.length} Mondays this cycle. Both programs meet each week.` : "Our first cycle is a short one: three Mondays before winter break. Both programs meet each week."}
+              {s ? `${s.dates.length} Mondays this cycle. Both programs meet each week.` : "Both programs meet every Monday of the cycle."}
+              {s?.skips?.length ? ` No class ${s.skips.map((d) => `${dow(d)}, ${fmt(d)}`).join(" or ")}.` : ""}
             </p>
             {offer && (
               <div className="offer">
@@ -141,14 +146,13 @@ export default async function Home() {
                   ? s.cycles.map((c) => (
                       <tr key={c.id}><td>{c.program === "Small Group Tutoring" ? "Small group tutoring" : "Math enrichment"}</td><td>{c.label} ({c.sessions} Mondays)</td><td className="n">${c.price}</td></tr>
                     ))
-                  : (
-                    <>
-                      <tr><td>Small group tutoring</td><td>December (3 Mondays)</td><td className="n">$100</td></tr>
-                      <tr><td>Math enrichment</td><td>December (3 Mondays)</td><td className="n">$100</td></tr>
-                    </>
-                  )}
-                <tr><td>Small group tutoring</td><td>Regular 4-week cycle</td><td className="n">$200</td></tr>
-                <tr><td>Math enrichment</td><td>Regular 4-week cycle</td><td className="n">$150</td></tr>
+                  : null}
+                {!atRegular && (
+                  <>
+                    <tr><td>Small group tutoring</td><td>Regular 4-week cycle</td><td className="n">$200</td></tr>
+                    <tr><td>Math enrichment</td><td>Regular 4-week cycle</td><td className="n">$150</td></tr>
+                  </>
+                )}
               </tbody>
             </table>
           </div>
@@ -173,7 +177,10 @@ export default async function Home() {
 
       <section className="band" id="faq">
         <div className="wrap cols">
-          <h2>Questions parents ask</h2>
+          <div>
+            <h2>Questions parents ask</h2>
+            <img className="sketch faqart" src="/img/whiteboard.webp" width="1000" height="1000" alt="Pencil sketch of three kids at a whiteboard puzzling over Pascal's triangle" loading="lazy" />
+          </div>
           <div>
             <details><summary>How do I reach you?</summary><p>Call or text Alex at <a href="tel:+19173649949">917-364-9949</a>, or email <a href="mailto:hello@mainstmath.com">hello@mainstmath.com</a>. On class days, texting is the fastest way to reach him.</p></details>
             <details><summary>Which program is right for my child?</summary><p>If your child is struggling with schoolwork or needs more confidence, start with tutoring. If they finish homework fast and want something harder, try enrichment. Not sure? Pick one and mention it in the notes, and we'll talk.</p></details>

@@ -194,3 +194,9 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(75,159,224,.45);b
 .offer p{margin:0;color:var(--ink)}
 .offer .amt{font-size:34px;font-weight:300;line-height:1.1;color:var(--teal);margin-bottom:6px}
 .offer .amt span{font-size:17px;color:var(--soft)}
+
+/* colored pencil sketches */
+.sketch{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+.prog .sketch{margin:-6px 0 18px;max-height:300px;object-fit:contain}
+.faqart{max-width:380px;margin-top:28px}
+@media (max-width:860px){.faqart{max-width:260px;margin:18px auto 0}}
