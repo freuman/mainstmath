@@ -126,7 +126,7 @@ export default async function Home() {
       <section className="band" id="how">
         <div className="wrap howgrid">
           <div>
-          <h2>Signing up takes five minutes</h2>
+          <h2>Signing up is simple</h2>
           <ol className="steps">
             <li><h3>Register online</h3><p>One short form covers all your children: grade, school, programs and how to reach you.</p></li>
             <li><h3>Pay by card</h3><p>Pay securely right after you register. You'll get a receipt by email.</p></li>
